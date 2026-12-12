@@ -13,11 +13,11 @@ It's main purpose is to demonstrate five different flaws from [OWASP top ten 202
 
 The application is intentionally vulnerable.
 
-# Requirements
+## Requirements
 - Python, Django, SQLite
 
 ## Installation
-1. Clone (or download) the repository
+1. Clone the repository
 ```bash
 git clone https://github.com/lautsar/csbproject2026.git
 cd csbproject2026
