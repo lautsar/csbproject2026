@@ -46,7 +46,7 @@ def login_view(request):
         # Part of flaw 2 
         # The actual flaw 2 happens in new_user function. Depending on whether flaw 2 exists or is fixed,
         # the password check has to work accordingly. 
-        if not user and not user.password == password: # for flawed version
+        if not user or not user.password == password: # for flawed version
         # Part of flaw 2 fix
         #if not user or not check_password(password, user.password): #for fixed version
             # Flaw 5 fix
