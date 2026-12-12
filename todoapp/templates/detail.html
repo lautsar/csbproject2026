@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <title>What to do?</title>
+    {% load static %}
+        <link rel="stylesheet" href="{% static 'todoapp/style.css' %}">
+</head>
+
+
+<body>
+    <p>Logged in as {{user.username}}</p>
+
+
+    <h2>{{ task.title }}</h2>
+
+    <table>
+        <tr>
+            <td>Owner</td>
+            <td>{{ task.owner.username }}</td>
+        </tr>
+        <tr>
+            <td>Description</td>
+            <td>{{ task.description }}</td>
+        </tr>
+        <tr>
+            <td>Status</td>
+            <td>{% if task.status %}
+                Done
+                {% else %}
+                Open
+                {% endif %}</td>
+        </tr>
+        <tr>
+            <td>Deadline</td>
+            <td>{{ task.deadline }}</td>
+        </tr>
+    </table>
+
+    <form action="{% url 'change_status' task.id %}" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{% url 'detail' task.id %}">
+        <input type="submit" value="Change status">
+    </form>
+
+    <form action="{% url 'delete' task.id %}" method="post">
+        {% csrf_token %}
+        <input type="submit" value="Delete task">
+    </form>
+
+    <form action="{% url 'index' %}">
+        <input type="submit" value="Back to list">
+    </form>
+</body>
+
+</html>

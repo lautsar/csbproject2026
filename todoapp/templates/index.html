@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+        <title>What to do?</title>
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'todoapp/style.css' %}">
+    </head>
+
+
+    <body>
+		<h1>To do list</h1>
+
+		<p>Logged in as {{ user.username }}</p> 
+
+
+        <form action="{% url 'logout' %}" method="POST">
+			{% csrf_token %}
+            <input type="submit" value="Logout"/>
+        </form>
+		
+        <a href="new_task/">Create a new task</a>
+
+        <h2>Open tasks</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Deadline</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for task in open %}
+        <tr>
+            <td>
+                <a href="{% url 'detail' task.id %}">
+                    {{ task.title }}
+                </a>
+            </td>
+            <td>{{ task.deadline }}</td>
+            <td>
+                <form action="{% url 'change_status' task.id %}" method="post">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{% url 'index' %}">
+    <input type="submit" value="Mark as done">
+</form>
+        </form></td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">No open tasks.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+        <h2>Finished tasks</h2>
+		<ul>
+        {% for task in done %}
+		<li><a href="{% url 'detail' task.id %}">
+                    {{ task.title }}
+                </a></li>
+        {% endfor %}
+
+		</ul>
+
+
+<h2>Search tasks</h2>
+
+<form action="{% url 'search' %}" method="get">
+    <input type="text" name="q" placeholder="Search tasks">
+    <input type="submit" value="Search">
+</form>
+
+    </body>
+</html>

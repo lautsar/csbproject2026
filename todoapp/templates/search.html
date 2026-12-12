@@ -1,0 +1,27 @@
+<h1>Search results for "{{ query }}"</h1>
+
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Deadline</th>
+    </tr>
+
+    {% for task in tasks %}
+    <tr>
+        <td>
+            <a href="{% url 'detail' task.id %}">
+                {{ task.title }}
+            </a>
+        </td>
+        <td>{{ task.deadline }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="2">No tasks found.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+    <form action="{% url 'index' %}">
+        <input type="submit" value="Back to list">
+    </form>

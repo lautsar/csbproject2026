@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+        <title>New Task</title>
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'todoapp/style.css' %}">
+
+    </head>
+
+    <h2>Create a new task</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    {% if error %}
+    {{ error }}
+
+    {% endif %}
+    <p>
+        <label>Title (required):</label><br>
+        <input type="text" name="title">
+    </p>
+
+    <p>
+        <label>Description (optional):</label><br>
+        <textarea name="description"></textarea>
+    </p>
+
+    <p>
+        <label>Deadline (optional):</label><br>
+        <input type="date" name="deadline">
+    </p>
+
+    <input type="submit" value="Create Task">
+</form>
+
+<form action="{% url 'index' %}">
+    <input type="submit" value="Back to list">
+</form>
+
+</body>
+</html>

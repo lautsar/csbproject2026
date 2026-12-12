@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <title>What to do?</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'todoapp/style.css' %}">
+</head>
+
+
+<body>
+    <p>Logged in as {{user.username}}</p>
+
+    <p>This is not your task. You do not have permission to view, modify or delete it.</p>
+    </table>
+
+    <form action="{% url 'index' %}">
+        <input type="submit" value="Back to your own tasks">
+    </form>
+</body>
+
+</html>

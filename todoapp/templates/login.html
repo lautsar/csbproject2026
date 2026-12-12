@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+        <title>What to do?</title>
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'todoapp/style.css' %}">
+    </head>
+
+    <body>
+<h2>Login</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    {% if error %}
+    {{ error }}
+
+    {% endif %}
+    <p>
+        <label>Username:</label><br>
+        <input type="text" name="username">
+    </p>
+
+    <p>
+        <label>Password:</label><br>
+        <input type="password" name="password">
+    </p>
+
+    <input type="submit" value="Login">
+</form>
+
+<p><a href="todoapp/new_user">Create a new user</a></p>
+
+</body>
+</html>
